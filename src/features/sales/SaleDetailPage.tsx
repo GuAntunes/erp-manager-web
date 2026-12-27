@@ -16,6 +16,7 @@ import { ErrorBanner } from '../../components/ErrorBanner';
 import { FormField } from '../../components/FormField';
 import { LoadingMessage } from '../../components/LoadingMessage';
 import { PageHeader } from '../../components/PageHeader';
+import { StatusBadge } from '../../components/StatusBadge';
 
 function formatMoney(amount: number, currency: string) {
   return `${currency} ${amount.toFixed(2)}`;
@@ -130,25 +131,41 @@ export function SaleDetailPage() {
 
       <div className="card">
         <h3>Resumo</h3>
-        <p>
-          <strong>Cliente:</strong> {workspace.customer.name}
-        </p>
-        <p>
-          <strong>Status:</strong> {sale.status}
-        </p>
-        <p>
-          <strong>Subtotal:</strong> {formatMoney(sale.subtotal.amount, sale.subtotal.currency)}
-        </p>
-        <p>
-          <strong>Desconto:</strong> {formatMoney(sale.discount.amount, sale.discount.currency)}
-        </p>
-        <p>
-          <strong>Total:</strong> {formatMoney(sale.total.amount, sale.total.currency)}
-        </p>
+        <div className="summary-grid">
+          <div>
+            <span className="summary-label">Cliente</span>
+            <span className="summary-value">{workspace.customer.name}</span>
+          </div>
+          <div>
+            <span className="summary-label">Status</span>
+            <span className="summary-value">
+              <StatusBadge status={sale.status} />
+            </span>
+          </div>
+          <div>
+            <span className="summary-label">Subtotal</span>
+            <span className="summary-value">
+              {formatMoney(sale.subtotal.amount, sale.subtotal.currency)}
+            </span>
+          </div>
+          <div>
+            <span className="summary-label">Desconto</span>
+            <span className="summary-value">
+              {formatMoney(sale.discount.amount, sale.discount.currency)}
+            </span>
+          </div>
+          <div>
+            <span className="summary-label">Total</span>
+            <span className="summary-value summary-value--total">
+              {formatMoney(sale.total.amount, sale.total.currency)}
+            </span>
+          </div>
+        </div>
       </div>
 
       <div className="card">
         <h3>Linhas</h3>
+        <div className="table-scroll">
         <table className="data-table">
           <thead>
             <tr>
@@ -171,7 +188,7 @@ export function SaleDetailPage() {
                     <div className="table-actions">
                       <button
                         type="button"
-                        className="btn"
+                        className="btn btn-sm"
                         disabled={busy}
                         onClick={() =>
                           void runAction(() =>
@@ -183,7 +200,7 @@ export function SaleDetailPage() {
                       </button>
                       <button
                         type="button"
-                        className="btn"
+                        className="btn btn-sm"
                         disabled={busy || line.quantity <= 1}
                         onClick={() =>
                           void runAction(() =>
@@ -195,7 +212,7 @@ export function SaleDetailPage() {
                       </button>
                       <button
                         type="button"
-                        className="btn btn-danger"
+                        className="btn btn-sm btn-danger"
                         disabled={busy}
                         onClick={() => void runAction(() => removeSaleLine(id!, line.lineNumber))}
                       >
@@ -208,6 +225,7 @@ export function SaleDetailPage() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       {isDraft ? (

@@ -21,6 +21,20 @@ npm run dev
 
 App em `http://localhost:5173`.
 
+## PWA (instalável no celular)
+
+O app é um **Progressive Web App**: após o build em **HTTPS**, dá para instalar no Android (Chrome) ou adicionar à tela inicial no iPhone (Safari).
+
+| Ambiente | Como testar |
+|----------|-------------|
+| Dev | Service worker ativo (`devOptions.enabled`). Instalação completa ainda exige HTTPS. |
+| Local | `npm run build` e `npm run preview` |
+| Produção | Deploy do `dist/` com HTTPS |
+
+**API no celular:** o proxy `/api` do Vite só existe em dev no notebook. Em produção ou no preview sem proxy, defina `VITE_API_BASE_URL` (veja `.env.example`) apontando para o BFF, ou sirva o front atrás de um reverse proxy que encaminhe `/api` ao BFF. Ajuste `CORS_ORIGIN` no BFF para a URL do site.
+
+Ícones: `public/favicon.svg`, `public/pwa-192.png`, `public/pwa-512.png`.
+
 ## Scripts
 
 | Comando | Descrição |

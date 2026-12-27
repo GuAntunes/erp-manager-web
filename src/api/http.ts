@@ -27,13 +27,21 @@ async function parseError(response: Response): Promise<ApiError> {
   return new ApiError(response.statusText || `HTTP ${response.status}`, response.status);
 }
 
+function resolveApiUrl(path: string): string {
+  const base = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ?? '';
+  if (!base) {
+    return path;
+  }
+  return path.startsWith('/') ? `${base}${path}` : `${base}/${path}`;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers);
   if (!headers.has('Accept')) {
     headers.set('Accept', 'application/json');
   }
 
-  const response = await fetch(path, { ...init, headers });
+  const response = await fetch(resolveApiUrl(path), { ...init, headers });
 
   if (response.status === 204) {
     return undefined as T;

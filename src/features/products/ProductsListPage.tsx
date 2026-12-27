@@ -51,6 +51,7 @@ export function ProductsListPage() {
     <div>
       <PageHeader
         title="Produtos"
+        subtitle="Catálogo, SKU e preços."
         actions={
           <Link to="/products/new" className="btn btn-primary">
             Novo produto
@@ -61,37 +62,43 @@ export function ProductsListPage() {
       {loading ? <LoadingMessage /> : null}
       {!loading ? (
         <>
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Nome</th>
-                <th>SKU</th>
-                <th>Preço</th>
-                <th>Ativo</th>
-                <th>Ações</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((p) => (
-                <tr key={p.id}>
-                  <td>{p.name}</td>
-                  <td>{p.sku}</td>
-                  <td>{p.price.toFixed(2)}</td>
-                  <td>{p.active ? 'Sim' : 'Não'}</td>
-                  <td>
-                    <div className="table-actions">
-                      <Link to={`/products/${p.id}/edit`} className="btn">
-                        Editar
-                      </Link>
-                      <button type="button" className="btn btn-danger" onClick={() => onDelete(p.id, p.name)}>
-                        Excluir
-                      </button>
-                    </div>
-                  </td>
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>SKU</th>
+                  <th>Preço</th>
+                  <th>Ativo</th>
+                  <th>Ações</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {items.map((p) => (
+                  <tr key={p.id}>
+                    <td>{p.name}</td>
+                    <td>{p.sku}</td>
+                    <td>{p.price.toFixed(2)}</td>
+                    <td>{p.active ? 'Sim' : 'Não'}</td>
+                    <td>
+                      <div className="table-actions">
+                        <Link to={`/products/${p.id}/edit`} className="btn btn-sm">
+                          Editar
+                        </Link>
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-danger"
+                          onClick={() => onDelete(p.id, p.name)}
+                        >
+                          Excluir
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <Pagination
             page={page}
             totalPages={totalPages}
