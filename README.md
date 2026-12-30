@@ -42,6 +42,6 @@ O app é um **Progressive Web App**: após o build em **HTTPS**, dá para instal
 | `npm run dev` | Desenvolvimento |
 | `npm run build` | Build de produção |
 | `npm run preview` | Preview do build |
-| `npm run generate:api-types` | Gera tipos do OpenAPI do core (requer compatibilidade TS 5.x no openapi-typescript) |
+| `npm run generate:api-types` | Gera tipos via `npx` (openapi-typescript ainda declara TS 5.x; o script usa `--legacy-peer-deps` só nessa execução) |
 
 Tipos da API estão em [`src/api/types.ts`](src/api/types.ts) (manutenção manual enquanto o gerador não suporta TypeScript 7).
